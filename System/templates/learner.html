@@ -1,0 +1,220 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CourseLens · {{mode|title}}</title>
+{% if not download %}<link rel="stylesheet" href="/static/dashboard.css">{% else %}<style>small{display:block}section,tr{break-inside:avoid}body{font:16px/1.6 system-ui;max-width:850px;margin:auto;padding:24px;color:#192946}table{width:100%;text-align:left}td,th{padding:6px;border-bottom:1px solid #ddd}</style>{% endif %}</head>
+<body>{% if not download %}{% include 'nav.html' %}{% endif %}
+{% macro token() %}<input type="hidden" name="csrf" value="{{session.csrf}}">{% endmacro %}
+<main class="personal">
+{% if error %}<div id="problem" role="alert">{{error}}</div>{% endif %}
+{% if mode=='assessment' %}
+<div class="walk">
+<div class="walk-head"><h1>My assessment</h1><span id="position">Step 1 of 3</span></div>
+<ol class="steps" aria-label="Assessment progress"><li aria-current="step">Course</li><li>Activity</li><li>Coursework</li></ol>
+{% macro question(key,title,example,hint='',minimum=0) %}
+<label>{{title}}<input type="number" min="{{minimum}}" {% if key=='score' %}step="any" max="100"{% else %}max="999999999"{% endif %} name="{{key}}" placeholder="e.g. {{example}}" value="{{values.get(key,'')}}" required>{% if hint %}<small>{{hint}}</small>{% endif %}</label>
+{% endmacro %}
+<form method="post" class="questionnaire" novalidate>{{token()}}
+<div class="stage">
+<h2 tabindex="-1">Which course did you finish?</h2>
+<p>Pick one course. We’ll use it for all three steps.</p>
+<label>Course and term<input name="period" required maxlength="120" placeholder="e.g. IT14 · First semester 2026" value="{{values.get('period','')}}"></label>
+{{question('attempts','How many times had you taken it before?','0','Enter 0 for your first time or 1 for your first retake.')}}
+</div>
+<div class="stage" hidden>
+<h2 tabindex="-1">How active were you online?</h2>
+<p>Use your course activity report or estimate a typical week.</p>
+<button class="light" type="button" id="openCalc">Help me estimate my activity →</button>
+{{question('days','Active days','48','Count each day you opened course material once.')}}
+{{question('clicks','Resource clicks','480','A click is a recorded interaction with course material. Opening a lesson, a PDF and a quiz on Monday could mean 3 clicks in 1 active day.')}}
+<label class="estimate"><input name="estimated" type="checkbox" {% if values.get('estimated') %}checked{% endif %}> These totals are estimates</label>
+<div id="applied" role="status"></div>
+</div>
+<div class="stage" hidden>
+<h2 tabindex="-1">How did your coursework go?</h2>
+<p>Include assignments, quizzes and labs. Leave out exams and work credited from an earlier attempt.</p>
+{{question('score','Average score out of 100','87.5','Use graded work only. For example, 80 and 95 average to 87.5.')}}
+<div class="counts">
+{{question('required','Tasks assigned','10','All required tasks',1)}}
+{{question('submitted','Turned in','8','Include late work',1)}}
+{{question('ontime','On time','6','By the deadline')}}
+</div>
+<output id="rates" aria-live="polite" hidden></output>
+</div>
+<div id="issue" role="alert"></div>
+<div class="walk-actions"><button type="button" id="back" class="light" hidden>← Back</button><button type="submit" id="continue">Continue →</button></div>
+</form>
+<details class="privacy"><summary>How are my answers used?</summary>We compare your answers with similar course records. Estimates make your profile approximate. Avoid personal identifiers. Your answers stay in a temporary browser cookie until cleared or expired. Only Save to history adds them to your account.</details>
+</div>
+<dialog id="estimateBox" aria-labelledby="calcTitle">
+<form id="calculator"><h2 id="calcTitle">Estimate a typical week</h2><p>Include quieter weeks in your average.</p>
+<label>Weeks in the course<input type="number" min="1" required id="weeks" placeholder="e.g. 16"></label>
+<label>Active days per week<input type="number" min="0" max="7" step="any" required id="weekly" placeholder="e.g. 3"></label>
+<label>Clicks per active day<input type="number" min="0" step="any" required id="daily" placeholder="e.g. 10"><small>Opening 6 lessons and 4 files gives about 10 clicks.</small></label>
+<output id="preview" aria-live="polite"></output>
+<div class="walk-actions"><button type="button" class="light" id="cancel">Cancel</button><button>Use estimates</button></div>
+</form></dialog>
+<script src="/static/assessment.js"></script>
+{% elif mode in ['sign-in','register'] %}
+{% set new=mode=='register' %}
+<form method="post" class="panel account">{{token()}}<h1>{{'Create a student account' if new else 'Sign in'}}</h1>
+<p>{{'Return to your result and choose Save to history.' if session.draft else 'Save your assessments and compare courses over time.'}}</p>
+<label>{{'Email' if new else 'Email or username'}}<input type="{{'email' if new else 'text'}}" required name="email" autocomplete="{{'email' if new else 'username'}}"  maxlength="254" value="{{request.form.get('email','')}}"></label>
+<label>Password<input type="password" required name="password" minlength="10" maxlength="256" autocomplete="{{'new-password' if new else 'current-password'}}"></label>
+<small>Use at least 10 characters.</small>
+<label class="estimate"><input type="checkbox" onchange="this.form.elements.password.type=this.checked?'text':'password'"> Show password</label><button>{{'Create account' if new else 'Sign in'}}</button>
+<p><a href="{{'/sign-in' if new else '/register'}}">{{'Already registered? Sign in' if new else 'Create an account'}}</a></p>
+<a href="{{'/result' if session.draft else '/assessment'}}">Continue as guest →</a></form>
+{% elif mode=='account' %}
+<form method="post" class="panel account">{{token()}}
+<h1>My account</h1><p>{{g.user.email}} · {{g.user.role|title}}</p>
+<a href="/history">Open private history →</a>
+{% if changed %}<p role="status">✓ Password changed. Sign in again on other devices.</p>{% endif %}
+<h2>Change password</h2>
+<label>Current password<input type="password" name="current" required autocomplete="current-password"></label>
+<label>New password<input type="password" name="password" required minlength="10" maxlength="256" autocomplete="new-password"></label>
+<small>Use 10 to 256 characters and a different password.</small>
+<label>Confirm new password<input type="password" name="confirm" required minlength="10" maxlength="256" autocomplete="new-password"></label>
+<button>Update password</button></form>
+{% elif mode=='history' %}
+<h1>My history</h1><p>{{g.user.email}} · Only you can see these saved assessments.</p>
+{% if history|length > 1 %}
+<section><h2>Compare two assessments</h2>
+<p>Choose a starting point and a second result. Change is the second value minus the first.</p>
+<form class="row compare-form">
+{% for key,title in [('first','Starting point'),('second','Compare with')] %}
+<label>{{title}}<select name="{{key}}">
+{% for item in history %}<option value="{{item.id}}" {% if request.args.get(key,history[1 if key=='first' else 0].id|string)==item.id|string %}selected{% endif %}>#{{item.id}} · {{item.course_period}}{% if item.report.estimated %} (estimated){% endif %}</option>{% endfor %}
+</select></label>{% endfor %}
+<button>Compare</button></form>
+{% if comparison %}
+{% set x,y=comparison %}
+<h3>#{{x.id}} → #{{y.id}}</h3>
+<div class="scroll"><table><tr><th>Indicator</th><th>#{{x.id}}</th><th>#{{y.id}}</th><th>Change</th></tr>
+{% for line in x.report.rows %}{% set v=y.report.rows[loop.index0][1] %}
+<tr><td>{{line[0]}}</td><td>{{line[1]}}</td><td>{{v}}</td><td>{{'%+.2f'|format(v-line[1])}}{{' pp' if loop.index0>=4 else ''}}</td></tr>
+{% endfor %}</table></div>
+<p>pp means percentage points. Course length and assessment counts may differ. {% if x.run_id!=y.run_id %}These results used different training runs. Compare your original measurements instead of group labels.{% endif %}</p>
+{% endif %}</section>
+{% elif history %}<section><h2>One result saved</h2><p>Save another assessment to see how your activity, grades and submission rates changed.</p><a href="/assessment">Assess another course →</a></section>{% endif %}
+{% if history %}<section><h2>Saved reports</h2><p>Compare the percentages across courses. Profile names describe study patterns, not grades.</p><div class="scroll"><table><tr><th>Course and period</th><th>Saved (UTC)</th><th>Model</th><th>Group</th><th>Score</th><th>Completion</th><th>On time</th><th>Report</th></tr>
+{% for item in history %}<tr><td><a href="/history/{{item.id}}">#{{item.id}} · {{item.course_period}} {{'· Estimated' if item.report.estimated else ''}}</a></td><td>{{item.created_at or "—"}}</td><td>#{{item.run_id}}</td><td>{{group_info(item.report)[0]}}</td><td>{{item.report.rows[3][1]}}</td><td>{{item.report.rows[4][1]}}%</td><td>{{item.report.rows[5][1]}}%</td><td><a href="/history/{{item.id}}?download=1">Download</a></td></tr>{% endfor %}</table></div></section>
+{% else %}<section><h2>Build your first comparison</h2><p>Complete an assessment and choose Save to history. Add a second course to compare your scores and submission habits.</p></section>{% endif %}
+<p><a href="{{'/result' if session.draft else '/assessment'}}">{{'Return to unsaved result' if session.draft else 'Take an assessment'}} →</a></p>
+{% else %}
+<style>
+.report-body{color:#53637c;line-height:1.55;overflow-wrap:anywhere}
+.report-meta,.result-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.report-meta{margin-bottom:14px;font-size:14px}
+.report-meta span:first-child{font-weight:700;color:#213453}
+.summit{position:relative;overflow:hidden;border-radius:22px;background:linear-gradient(115deg,#202e54,#473872 70%,#67518b);color:#f5f1ff}
+.story{width:66%;padding:34px;position:relative;z-index:1;box-sizing:border-box}
+.report-body .summit h1{font-size:clamp(26px,4vw,36px);line-height:1.13;letter-spacing:-1px;color:white;margin:14px 0 10px}
+.report-body p{margin:9px 0;font-size:15px}
+.eyebrow{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.35px;color:#ffe1a8}
+.peak{width:37%;position:absolute;right:0;bottom:0}
+.outcomes,.plan{display:grid;gap:14px;margin-top:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.outcomes>div,.plan>div,.breakdown{border-radius:16px;border:1px solid #dfe4ef;background:white;padding:20px}
+.outcomes span{font-weight:600}
+.outcomes h2,.plan h2{margin:5px 0;color:#192946;font-size:26px;line-height:1.25}
+.track{margin:12px 0 8px;background:#edf1f6;border-radius:8px;overflow:hidden}
+.track div{height:7px;background:#118377;border-radius:8px}
+.outcomes>div:nth-child(2) .track div{background:#6e60b8}
+.outcomes>div:last-child .track div{background:#b53964}
+.plan{grid-template-columns:1.2fr 1fr}
+.plan>div:first-child{background:#eaf7f4;border-color:#cae8e3}
+.plan .eyebrow{color:#17695f}
+.plan>div+div .eyebrow{color:#962655}
+.plan h2{font-size:21px}
+.breakdown{margin:16px 0 10px}
+.breakdown summary{font-size:16px;cursor:pointer;font-weight:600}
+.report-body small{font-size:13px}
+.result-actions{justify-content:flex-start;margin-top:18px;gap:12px 20px}
+.result-actions button{margin:0}
+.result-actions .primary{background:#a52450;color:white;padding:10px 16px;border-radius:10px}
+@media(max-width:680px){
+.story{width:auto;padding:22px 22px 95px}.peak{width:164px}
+.plan{grid-template-columns:1fr}
+.outcomes{gap:6px}.outcomes>div{padding:12px 8px}.outcomes span,.outcomes small{font-size:12px}.outcomes h2{font-size:18px}
+.report-meta{gap:4px}
+}
+@media print{
+.summit,.plan>div:first-child{background:white;color:#213453}
+.report-body .summit h1,.story .eyebrow{color:#192946}
+.story{width:100%;padding:0}.peak{display:none}
+.report-body p,.report-body small,.report-body table{font-size:10pt}
+.outcomes>div,.plan>div,.breakdown{padding:8px;break-inside:avoid}
+.report-body .summit h1{font-size:18pt}
+.report-body h2{font-size:13pt}
+}
+</style>{% set focus=r.rows[r.priority] %}{% set best=r.rows[r.strength] %}
+{% set complete=a.submitted==a.required %}
+{% set titles={1:'Plan your study days',3:'Learn from one missed question',4:'Finish one more task',5:'Give yourself a head start'} %}
+{% set actions={1:'Pick two short study times for next week. Put them on your calendar and choose a lesson for each one.',3:'Pick one question you missed. Try it again without notes, then ask a classmate or tutor about the step that still feels unclear.',4:'Write down your next three deadlines. Choose the nearest one and set aside 20 minutes today to start it.',5:'For your next assignment, set a personal deadline one day early. Add a reminder to check your work before submitting.'} %}
+<div class="report-body">
+<div class="report-meta"><span>{{a.period}}</span><span>{{'Approximate profile' if a.estimated else 'Self-reported profile'}}{% if record %} · Saved #{{record}}{% endif %}</span></div>
+<div class="summit">
+<div class="story">
+<span class="eyebrow">✓ &nbsp; Assessment complete</span>
+{% if complete %}
+<h1>You turned in every task!</h1>
+<p>All {{a.required}} of {{a.required}} submitted. That follow-through is worth celebrating.{% if a.score < r.rows[3][3] %} Give yourself time to review what felt difficult, too.{% endif %}</p>
+{% elif a.ontime==a.submitted %}
+<h1>You met every deadline for the work you submitted.</h1>
+<p>You turned in {{a.submitted}} of {{a.required}} tasks, all on time. Try using the same routine for one more task next time.</p>
+{% elif a.score>=r.rows[3][3] and a.submitted/a.required >= 0.75 %}
+<h1>Good work on your coursework!</h1><p>You averaged {{'%g'|format(a.score)}} out of 100 on graded work and turned in {{a.submitted}} of {{a.required}} tasks. Take a moment to recognize that effort.</p>
+{% else %}
+<h1>Start with one small win.</h1><p>You turned in {{a.submitted}} of {{a.required}} tasks. If this course felt difficult, choose just one habit to try next. You can build from there.</p>
+{% endif %}
+</div>
+<svg class="peak" viewBox="0 0 340 210" aria-hidden="true">
+<circle cx="213" cy="113" r="94" fill="#fff" opacity=".045"/><circle cx="213" cy="113" r="75" fill="#fff" opacity=".07"/>
+<circle cx="213" cy="113" r="56" fill="#ffcf84"/>
+<path fill="#8d84ce" d="M0 210L104 116L133 139L171 105L279 210Z"/>
+<path fill="#7769ac" d="M162 210L290 99L340 141V210"/>
+<path fill="#edacc2" d="M37 210L193 79L340 210Z"/>
+<path fill="#c96491" d="M193 79L170 156L209 177L196 210H340Z"/>
+<path fill="#fff2df" d="M141 123L193 79L246 126L206 111L187 127L175 111Z"/>
+<path fill="#61518c" d="M0 210L95 166L188 210M209 210L340 147V210"/>
+<path stroke="#fff" stroke-width="3" d="M193 81V28"/><path fill="#ffbc62" d="M194 28Q208 22 220 30T252 30L241 43L249 56Q230 61 218 54T194 54Z"/>
+<path fill="#ffdb8e" d="M90 58l3 10 10 3-10 3-3 10-3-10-10-3 10-3zm200-20 2 7 7 2-7 2-2 7-2-7-7-2 7-2zM135 23l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+</svg></div>
+<div class="outcomes">
+{% for title,value,note in [('Completion',r.rows[4][1],a.submitted|string ~ ' / ' ~ a.required ~ ' tasks submitted'),('On time',r.rows[5][1],a.ontime|string ~ ' / ' ~ a.submitted ~ ' submissions'),('Coursework score',r.rows[3][1],'Average on graded work')] %}
+<div><span>{{title}}</span><h2>{{'%g'|format(value)}}{{'%' if not loop.last else ' / 100'}}</h2><div class="track"><div style="width:{{value}}%"></div></div><small>{{note}}</small></div>
+{% endfor %}
+</div>
+<div class="plan">
+<div><span class="eyebrow">Your next step</span><h2>{{'Keep your routine going' if r.maintain else titles[r.priority]}}</h2>
+<p>{{r.tip if r.maintain else actions[r.priority]}}</p>
+<small>{{focus[0]}} · You {{focus[1]}} · Overall {{focus[3]}}</small></div>
+<div><span class="eyebrow">Something to build on</span><h2>{{best[0]}}</h2>
+<p>{{best[1]}} for you, compared with {{best[3]}} overall. {% if best[1]>=best[3] %}This is your strongest relative result. Think about what helped you here and repeat it next course.{% else %}This is your closest result to the overall average. Start here if a smaller change feels easier.{% endif %}</p></div>
+</div>
+{% if record %}<p>✓ Saved to your private history{% if saved_at %} · {{saved_at}} UTC{% endif %}</p>{% endif %}
+{% set label, explanation=group_info(r) %}
+<section style="background:#f3f1fb;padding:18px;border-radius:16px;margin:16px 0">
+<small style="color:#65528b;font-weight:600">YOUR CLOSEST LEARNING PROFILE</small>
+<h2 style="margin:4px 0">{{label}}</h2>
+<p>{{explanation}}</p><small>This describes a shared pattern, not a grade or ranking. Your own results can differ.</small></section>
+<details class="breakdown" {% if download %}open{% endif %}><summary>Compare your results with this group</summary>
+<p>Your six measurements most closely matched the {{label}} profile, based on {{'{:,}'.format(r.size)}} course records. Your next step uses the largest gap below average after adjusting for the different scales of days, scores and submission rates.</p>
+<div class="scroll"><table><tr><th>Indicator</th><th>You</th><th>Similar learners</th><th>Overall</th></tr>
+{% for row in r.rows %}<tr>{% for cell in row %}<td>{{cell}}</td>{% endfor %}</tr>{% endfor %}</table></div>
+<h3>Related pattern · {{r.algorithm}}</h3><p>{{r.related or 'No matching pattern met the thresholds for this run.'}}</p>
+<small>Groups overlap. Patterns cannot establish a cause or predict a grade.</small></details>
+<small class="model">CourseLens · Learning report · Model #{{rid}} · PCA + K-Means</small>
+</div>
+{% if not download %}
+<div class="screen-only result-actions">
+{% if record %}<a class="primary" href="/history">Compare history →</a>
+{% elif g.user %}<form method="post">{{token()}}<button>Save to history</button></form>
+{% else %}<a class="primary" href="/register">Register to save</a><a href="/sign-in">Sign in to save</a>{% endif %}
+<button class="light" type="button" onclick="window.print()">Print / Save PDF</button><a href="?download=1">Download HTML ↓</a>
+{% if not record %}<a href="/assessment">Edit answers</a><form method="post" action="/clear">{{token()}}<button class="light">Clear and start over</button></form>{% endif %}</div>
+<script>
+const breakdown=document.querySelector('.breakdown')
+let wasOpen
+window.onbeforeprint=()=>{wasOpen=breakdown.open;breakdown.open=true}
+window.onafterprint=()=>{breakdown.open=wasOpen}
+</script>
+{% endif %}
+{% endif %}</main></body></html>

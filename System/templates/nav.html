@@ -1,0 +1,5 @@
+<header><nav><b><a class="brand" href="{{ '#overview' if request.path=='/' else '/' }}" title="CourseLens home"><i aria-hidden="true">▥</i> CourseLens</a></b>
+<a href="/">Dashboard</a><a href="/assessment">My Assessment</a>
+{% if g.user %}<a href="/history">History</a><a href="/account" title="View account and change password">Account</a><form action="/sign-out" method="post"><input type="hidden" name="csrf" value="{{session.csrf}}"><button title="{{g.user.email}} · Clear this session">{{'Admin · ' if g.admin else ''}}Sign out</button></form>
+{% else %}<a href="/sign-in">Sign in</a><a class="join" href="/register">Register</a>{% endif %}
+</nav></header>

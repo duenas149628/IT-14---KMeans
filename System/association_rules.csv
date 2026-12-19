@@ -1,0 +1,110 @@
+antecedents,consequents,support,confidence,lift
+assessment_completion_pct low & resource_clicks low,active_learning_days low,0.14403195488721804,0.9236564540431944,3.6270169476314025
+active_learning_days low & average_assessment_score low,resource_clicks low,0.09531641604010026,0.8507514854945823,3.3987468606992577
+on_time_submission_pct high & resource_clicks low,active_learning_days low,0.07448308270676691,0.8653321201091901,3.397988777350189
+active_learning_days low & on_time_submission_pct low,resource_clicks low,0.0749921679197995,0.8465959328028294,3.382145453700415
+average_assessment_score low & resource_clicks low,active_learning_days low,0.09531641604010026,0.8582510578279267,3.3701828406418475
+average_assessment_score high & resource_clicks high,active_learning_days high,0.08337249373433583,0.8395110410094637,3.345989377745851
+active_learning_days low & assessment_completion_pct low,resource_clicks low,0.14403195488721804,0.8239247311827957,3.291574145100731
+active_learning_days low & on_time_submission_pct middle,resource_clicks low,0.05576441102756892,0.8113960113960114,3.241521987955029
+first attempt & resource_clicks low,active_learning_days low,0.17406798245614036,0.8202620409669681,3.221007454733584
+resource_clicks low,active_learning_days low,0.20523966165413535,0.8199311639549437,3.219708165885505
+active_learning_days low,resource_clicks low,0.20523966165413535,0.8059357219744732,3.2197081658855047
+active_learning_days low & first attempt,resource_clicks low,0.17406798245614036,0.8024914244448457,3.205948218808445
+on_time_submission_pct low & resource_clicks low,active_learning_days low,0.0749921679197995,0.8162830349531117,3.2053826819256743
+active_learning_days high & on_time_submission_pct high,resource_clicks high,0.09743107769423559,0.7943805874840357,3.1770246956918307
+active_learning_days high & average_assessment_score high,resource_clicks high,0.08337249373433583,0.7856088560885609,3.1419432653214554
+assessment_completion_pct high & resource_clicks high,active_learning_days high,0.16412124060150377,0.7791411042944786,3.105376500587452
+active_learning_days low & average_assessment_score middle,resource_clicks low,0.08540883458646617,0.7767094017094017,3.1029491993196627
+average_assessment_score middle & resource_clicks low,active_learning_days low,0.08540883458646617,0.7887884267631103,3.0974167716166052
+on_time_submission_pct high & resource_clicks high,active_learning_days high,0.09743107769423559,0.7738724727838259,3.0843776283764286
+active_learning_days high & assessment_completion_pct high,resource_clicks high,0.16412124060150377,0.7647810218978102,3.058644976536019
+active_learning_days low & on_time_submission_pct high,resource_clicks low,0.07448308270676691,0.7650844730490748,3.056507682068394
+on_time_submission_pct middle & resource_clicks low,active_learning_days low,0.05576441102756892,0.7705627705627706,3.025848209917101
+first attempt & resource_clicks high,active_learning_days high,0.171953320802005,0.7549862448418156,3.0091039095178096
+active_learning_days high & first attempt,resource_clicks high,0.171953320802005,0.7466417275973474,2.9860991630267604
+active_learning_days high,resource_clicks high,0.18710839598997495,0.7457468393944123,2.9825201708340976
+resource_clicks high,active_learning_days high,0.18710839598997495,0.7483163664839467,2.9825201708340976
+active_learning_days high & average_assessment_score middle,resource_clicks high,0.0881109022556391,0.7333767926988266,2.933047733493694
+active_learning_days high & on_time_submission_pct middle,resource_clicks high,0.06336152882205513,0.7324581258488002,2.9293736416092346
+assessment_completion_pct low & average_assessment_score low,active_learning_days low,0.08744517543859649,0.725471085120208,2.8487820436151976
+active_learning_days low & on_time_submission_pct high,assessment_completion_pct low,0.07648026315789473,0.7855993563958165,2.8459448382640895
+active_learning_days low & average_assessment_score low,assessment_completion_pct low,0.08744517543859649,0.7804963299545613,2.8274584028542598
+average_assessment_score middle & resource_clicks high,active_learning_days high,0.0881109022556391,0.6944444444444443,2.7678060454710987
+on_time_submission_pct middle & resource_clicks high,active_learning_days high,0.06336152882205513,0.694122694122694,2.76652366429173
+on_time_submission_pct high & resource_clicks low,assessment_completion_pct low,0.06520206766917293,0.7575068243858052,2.7441756656995206
+assessment_completion_pct low & average_assessment_score low,resource_clicks low,0.08133615288220551,0.674788823911631,2.6957771288184307
+active_learning_days low & on_time_submission_pct low,assessment_completion_pct low,0.06582863408521303,0.7431476569407602,2.6921575496721877
+average_assessment_score low & resource_clicks low,assessment_completion_pct low,0.08133615288220551,0.7323695345557123,2.653112276126354
+assessment_completion_pct low & on_time_submission_pct high,active_learning_days low,0.07648026315789473,0.6699828473413378,2.63089066426394
+active_learning_days low & resource_clicks low,assessment_completion_pct low,0.14403195488721804,0.7017744705208929,2.542277327170027
+assessment_completion_pct low & on_time_submission_pct low,active_learning_days low,0.06582863408521303,0.64728532922603,2.541761981718576
+active_learning_days low,assessment_completion_pct low,0.17481203007518797,0.6864524065815777,2.486770982333262
+assessment_completion_pct low,active_learning_days low,0.17481203007518797,0.633281316498794,2.486770982333262
+assessment_completion_pct low & first attempt,active_learning_days low,0.14692982456140352,0.6301645952300975,2.474532231861567
+active_learning_days low & first attempt,assessment_completion_pct low,0.14692982456140352,0.6773785881928147,2.4538997911890643
+on_time_submission_pct low & resource_clicks low,assessment_completion_pct low,0.060267857142857144,0.6560102301790282,2.3764898904598755
+resource_clicks low,assessment_completion_pct low,0.15593671679197996,0.6229662077596996,2.256783243204949
+first attempt & resource_clicks low,assessment_completion_pct low,0.13020833333333334,0.6135818416682045,2.2227870490621746
+active_learning_days high & on_time_submission_pct high,assessment_completion_pct high,0.11462249373433583,0.9345466155810983,1.7670923639747447
+on_time_submission_pct high & resource_clicks high,assessment_completion_pct high,0.1143875313283208,0.9085536547433903,1.7179434378028298
+active_learning_days high & average_assessment_score high,assessment_completion_pct high,0.0950422932330827,0.8955719557195572,1.6933969241950841
+assessment_completion_pct middle & resource_clicks middle,active_learning_days middle,0.09931077694235589,0.8355848434925864,1.689964720689584
+average_assessment_score high & resource_clicks high,assessment_completion_pct high,0.08764097744360902,0.8824921135646687,1.6686648361338305
+active_learning_days high & resource_clicks high,assessment_completion_pct high,0.16412124060150377,0.8771452490581834,1.6585546893705865
+active_learning_days high & on_time_submission_pct middle,assessment_completion_pct high,0.07518796992481203,0.8691715708465368,1.6434776181515858
+active_learning_days middle & on_time_submission_pct low,resource_clicks middle,0.10193452380952381,0.8134375,1.6280225723019046
+active_learning_days high & first attempt,assessment_completion_pct high,0.1980341478696742,0.8598877741880633,1.6259233026039528
+on_time_submission_pct middle & resource_clicks middle,active_learning_days middle,0.14508928571428573,0.8009079118028536,1.6198308597970592
+active_learning_days high,assessment_completion_pct high,0.21459899749373434,0.855314499765881,1.6172759027042976
+on_time_submission_pct middle & resource_clicks high,assessment_completion_pct high,0.07796835839598998,0.8541398541398542,1.6150548178685906
+active_learning_days high & average_assessment_score middle,assessment_completion_pct high,0.1018953634085213,0.848109517601043,1.6036523244324499
+active_learning_days middle & assessment_completion_pct low,resource_clicks middle,0.0756578947368421,0.8006630750103605,1.6024557005615303
+first attempt & resource_clicks high,assessment_completion_pct high,0.19282581453634084,0.8466299862448419,1.6008547448166073
+active_learning_days middle & average_assessment_score high,resource_clicks middle,0.0893640350877193,0.7998597967052226,1.6008480107112284
+active_learning_days middle & average_assessment_score low,resource_clicks middle,0.09523809523809523,0.7989487516425755,1.5990246353119215
+resource_clicks high,assessment_completion_pct high,0.2106437969924812,0.842443226311668,1.5929381878633657
+average_assessment_score low & resource_clicks middle,active_learning_days middle,0.09523809523809523,0.7873098089996763,1.5923287884219652
+active_learning_days middle & assessment_completion_pct middle,resource_clicks middle,0.09931077694235589,0.7937402190923316,1.5886002221758586
+average_assessment_score middle & resource_clicks middle,active_learning_days middle,0.20198934837092733,0.7815151515151516,1.5806091326699598
+average_assessment_score middle & resource_clicks high,assessment_completion_pct high,0.10577224310776942,0.8336419753086418,1.5762962962962959
+on_time_submission_pct low & resource_clicks middle,active_learning_days middle,0.10193452380952381,0.7786419383787018,1.5747980784443631
+active_learning_days middle & first attempt,resource_clicks middle,0.3449248120300752,0.7862179773275015,1.5735451265016913
+assessment_completion_pct high & resource_clicks middle,active_learning_days middle,0.21162280701754385,0.7762137316862969,1.5698870467560018
+active_learning_days middle,resource_clicks middle,0.3865914786967419,0.781878663076192,1.5648603762296136
+resource_clicks middle,active_learning_days middle,0.3865914786967419,0.7737283486166627,1.5648603762296136
+first attempt & resource_clicks middle,active_learning_days middle,0.3449248120300752,0.7734457323498419,1.5642887867325808
+active_learning_days middle & on_time_submission_pct high,resource_clicks middle,0.13956766917293234,0.7773173391494003,1.5557312934022325
+active_learning_days middle & assessment_completion_pct high,resource_clicks middle,0.21162280701754385,0.7700199487033343,1.541126217578834
+active_learning_days middle & average_assessment_score middle,resource_clicks middle,0.20198934837092733,0.7665329172239559,1.5341472352246208
+active_learning_days middle & on_time_submission_pct middle,resource_clicks middle,0.14508928571428573,0.7653377401363356,1.531755194930752
+on_time_submission_pct high & resource_clicks middle,active_learning_days middle,0.13956766917293234,0.7440501043841337,1.5048363270674194
+average_assessment_score high & resource_clicks middle,active_learning_days middle,0.0893640350877193,0.7433224755700326,1.503364702689399
+active_learning_days high & resource_clicks middle,assessment_completion_pct high,0.05047775689223058,0.7912829957028852,1.49620159779851
+average_assessment_score high & on_time_submission_pct middle,assessment_completion_pct high,0.061755952380952384,0.7677702044790652,1.4517423133341287
+assessment_completion_pct low & resource_clicks middle,active_learning_days middle,0.0756578947368421,0.6994931209268646,1.4147201279889445
+average_assessment_score high & on_time_submission_pct high,assessment_completion_pct high,0.09073464912280702,0.7381331634278433,1.395702958999882
+assessment_completion_pct middle & on_time_submission_pct low,active_learning_days middle,0.05290570175438596,0.658703071672355,1.3322225279760223
+average_assessment_score high & first attempt,assessment_completion_pct high,0.16271146616541354,0.7025701724721001,1.328458491243802
+assessment_completion_pct high & average_assessment_score low,active_learning_days middle,0.0543937969924812,0.6496725912067353,1.3139584420287653
+average_assessment_score high,assessment_completion_pct high,0.17234492481203006,0.6879787400343912,1.3008682047773574
+assessment_completion_pct middle & average_assessment_score middle,active_learning_days middle,0.06892230576441102,0.6430398246255024,1.3005437162709352
+assessment_completion_pct middle & first attempt,active_learning_days middle,0.10898339598997493,0.6418357933579336,1.2981085711379845
+assessment_completion_pct middle,active_learning_days middle,0.12511748120300753,0.6413087113608993,1.2970425513473725
+assessment_completion_pct middle & on_time_submission_pct low,resource_clicks middle,0.0506343984962406,0.6304241833252072,1.2617377494625355
+assessment_completion_pct high & average_assessment_score low,resource_clicks middle,0.05243577694235589,0.6262862488306828,1.2534560428043198
+average_assessment_score high & resource_clicks middle,assessment_completion_pct high,0.07863408521303258,0.654071661237785,1.2367548272023754
+assessment_completion_pct middle & first attempt,resource_clicks middle,0.10385338345864661,0.6116236162361623,1.2241100920296764
+assessment_completion_pct middle,resource_clicks middle,0.11885181704260651,0.6091930951425131,1.2192456209388833
+active_learning_days middle & average_assessment_score high,assessment_completion_pct high,0.07154605263157894,0.640378548895899,1.210863133995237
+first attempt & on_time_submission_pct middle,assessment_completion_pct high,0.19462719298245615,0.6387353810564195,1.2077561414777287
+assessment_completion_pct middle & average_assessment_score middle,resource_clicks middle,0.06449718045112782,0.6017537449762513,1.2043564254027395
+active_learning_days middle & on_time_submission_pct high,assessment_completion_pct high,0.11356516290726817,0.6324972737186477,1.1959607835379036
+active_learning_days middle & on_time_submission_pct middle,assessment_completion_pct high,0.11963502506265664,0.6310679611650486,1.1932581604080474
+on_time_submission_pct middle & resource_clicks middle,assessment_completion_pct high,0.11403508771929824,0.6294855166450497,1.1902659868972965
+average_assessment_score middle & on_time_submission_pct middle,assessment_completion_pct high,0.11630639097744361,0.6284384257300042,1.1882860895550824
+on_time_submission_pct middle,assessment_completion_pct high,0.21495144110275688,0.6233957978421352,1.178751210195984
+first attempt & on_time_submission_pct high,assessment_completion_pct high,0.22427161654135339,0.6204767063921993,1.1732316308353352
+average_assessment_score middle & on_time_submission_pct high,assessment_completion_pct high,0.11908677944862156,0.6148402749696724,1.1625739549519107
+on_time_submission_pct high & resource_clicks middle,assessment_completion_pct high,0.11399592731829573,0.6077244258872652,1.1491189144359277
+on_time_submission_pct high,assessment_completion_pct high,0.24028822055137844,0.6013917475252377,1.1371447363794498

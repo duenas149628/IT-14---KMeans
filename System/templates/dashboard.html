@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CourseLens · Learner analytics</title><link rel="stylesheet" href="/static/dashboard.css">
+<script defer src="/plotly.js"></script><script defer src="/static/dashboard.js"></script></head><body>
+{% include 'nav.html' %}
+<div class="subnav"><a href="#overview">Overview</a><a href="#profiles">Groups</a><a href="#patterns">Patterns</a><a href="#evaluation">Evaluation</a></div>
+<main id="overview"><div class="row"><div><h1>Learner dashboard</h1>Which study habit should I prioritize in my next course?</div>
+<label>Saved model<select id="runs"></select></label></div>
+<form class="panel row" id="train" novalidate {% if not g.admin %}hidden{% endif %}>
+<label>Training data<select id="source"><option>IT14_OULAD.csv</option><option>Upload CSV</option></select></label>
+<div id="uploadBox" hidden><input type="file" id="file" hidden accept=".csv" aria-label="Upload CSV">{% if g.admin %}<details id="csvHelp" hidden style="max-width:340px;margin-top:8px"><summary>Required CSV columns</summary>previous_attempts, active_learning_days, resource_clicks, average_assessment_score, assessment_completion_pct, on_time_submission_pct</details>{% endif %}</div>
+<label>Learner groups<strong>PCA + K-Means · K = 5</strong></label>
+<label>Behavior patterns<select id="algo"><option>Apriori</option><option>FP-Growth</option></select></label>
+<small class="training-note">Confirm the six inputs before training: previous attempts, active days, clicks, average score, completion and on-time rates. Use anonymous data only. The latest run powers new assessments.</small>
+<button id="run">▷ &nbsp; Train model</button></form>
+<div id="feedback" hidden>
+<div class="row"><span id="status" role="status"></span><span id="count"></span></div>
+<progress id="meter" aria-label="Training steps completed" max="18" hidden></progress>
+<div id="guidance"></div>
+<div id="next" hidden><a href="#profiles">Compare groups →</a> · <a href="#patterns">Explore patterns →</a> · <a href="#evaluation" id="checkRun">Review evaluation →</a></div>
+</div>
+<div id="problem" role="alert"></div>
+<div id="results" hidden>
+<div class="row filters"><label>Group<select id="group"><option value="0">All groups</option></select></label>
+<label>Indicator<select id="indicator"></select></label>
+<label>Minimum<input id="min" type="number" step="any" placeholder="Any"></label>
+<label>Maximum<input id="max" type="number" step="any" placeholder="Any"></label>
+<button class="light" id="reset">Reset</button></div>
+<p id="context"></p>
+<div id="empty" hidden class="panel">No matching enrollments. Use Reset to clear the filters.</div>
+<div id="selection">
+<div id="metrics"></div>
+<div class="grid"><section><h2>Learner groups</h2><small id="note"></small><div id="scatter"></div></section>
+<section><h2>Enrollments by group</h2><small>Count in the current selection</small><div id="sizes"></div></section></div>
+<div class="grid"><section><h2>Active learning days</h2><small>Distribution across selected enrollments</small><div id="hist"></div></section>
+<section><h2 id="compareTitle"></h2><small>Group averages for the selected indicator</small><div id="compare"></div></section></div>
+<section id="profiles"><h2>Group profiles</h2><p>Names describe full-group averages, not grades or rankings. Filters change the values below.</p><div id="groupGuide"></div><div class="scroll" id="groups"></div></section>
+<section class="advice"><h2>Study priorities</h2><div id="insights"></div></section></div>
+<section id="patterns"><div class="row"><h2>Learning patterns</h2><select id="ruleFilter" aria-label="Pattern filter"><option>All patterns</option><option>Single condition</option></select></div>
+<p id="summary"></p><div class="scroll" id="rules"></div>
+<details><summary>How to read these patterns</summary><p>Apriori and FP-Growth use the original indicators, grouped by their lower and upper quartiles. Equal cutoffs put tied values in the middle. Support is the share with both conditions. Confidence is the share with the second among those with the first. Lift compares that share with its overall frequency. Associations do not prove cause.</p><div id="ranges"></div></details></section>
+<section id="evaluation"><details id="technical"><summary>Model evaluation · full training run</summary><p id="check"></p>
+<div class="grid"><div id="elbow"></div><div id="sil"></div></div>
+<div class="scroll" id="scores"></div><h3>Compare group averages</h3>
+<label>Training configuration<select id="configuration" title="Inspect group sizes and means in the original units"></select></label>
+<p>These figures use all training records. Changing this table does not change the model used for assessments.</p>
+<div class="scroll" id="candidate"></div><h3>Training data</h3>
+<p>Each row counts once. The table shows the spread of the six inputs. A correlation near +1 means two indicators tend to increase together. A blank cell means an indicator never changed.</p>
+<div class="scroll" id="spread"></div><div id="heat"></div>
+<h3>Principal components</h3><p id="pca"></p><div class="grid"><div id="variance"></div><div id="loads"></div></div>
+<p>For OULAD, 25,536 of 32,593 enrollments had graded coursework. Enrollments without scored coursework were excluded to avoid counting missing scores as zero. Exams and previously credited work were omitted. Early withdrawals are underrepresented. The six inputs are numeric, so no category encoding is needed for clustering.</p>
+<p>Scaling keeps large click counts from dominating distances. Standardization centers each indicator and scales it by its standard deviation. The 90% target keeps most of the variation while dropping redundant dimensions. K-Means++ uses 10 starts and seed 42. Outcomes and identifiers are excluded. Course length can affect activity counts, so a group describes one enrollment only.</p></details></section></div>
+<footer>Default dataset · <a href="https://doi.org/10.24432/C5KK69">Open University Learning Analytics Dataset</a> · Kuzilek et al. (2017). One row represents one student in one course offering.
+</footer>
+</main></body></html>
